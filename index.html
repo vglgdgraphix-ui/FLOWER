@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +6,11 @@
 <title>Bloom — Horror Experience</title>
 
 <style>
+
 /* =========================================================
    GLOBAL
 ========================================================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -36,6 +37,7 @@ body {
 /* =========================================================
    CINEMATIC CAMERA
 ========================================================= */
+
 #camera {
     position: absolute;
     inset: -8%;
@@ -48,6 +50,7 @@ body {
 /* =========================================================
    FOREST / BACKGROUND
 ========================================================= */
+
 .forest {
     position: absolute;
     inset: 0;
@@ -153,6 +156,7 @@ body {
 /* =========================================================
    FOG
 ========================================================= */
+
 .fog {
     position: absolute;
 
@@ -181,6 +185,7 @@ body {
 }
 
 @keyframes fogMove {
+
     from {
         transform: translateX(-7%) scale(1);
     }
@@ -193,6 +198,7 @@ body {
 /* =========================================================
    FIREFLIES
 ========================================================= */
+
 #particles {
     position: absolute;
     inset: 0;
@@ -251,6 +257,7 @@ body {
 /* =========================================================
    FLOWER STAGE
 ========================================================= */
+
 .flower-stage {
     position: absolute;
 
@@ -289,6 +296,7 @@ body {
 /* =========================================================
    STEM
 ========================================================= */
+
 .stem {
     position: absolute;
 
@@ -321,6 +329,7 @@ body {
 /* =========================================================
    LEAVES
 ========================================================= */
+
 .leaf {
     position: absolute;
 
@@ -353,6 +362,7 @@ body {
 .leaf-right {
     right: 8%;
     bottom: 47%;
+
     transform:
         scaleX(-1)
         rotate(17deg);
@@ -361,6 +371,7 @@ body {
 /* =========================================================
    FLOWER
 ========================================================= */
+
 .flower {
     position: absolute;
 
@@ -412,6 +423,7 @@ body {
 /* =========================================================
    PETALS
 ========================================================= */
+
 .petal {
     position: absolute;
 
@@ -517,7 +529,10 @@ body {
     --rotation: 157deg;
 }
 
-/* Bloom */
+/* =========================================================
+   BLOOM
+========================================================= */
+
 .flower.bloom .petal {
 
     opacity: 1;
@@ -556,6 +571,7 @@ body {
 /* =========================================================
    FLOWER CENTER
 ========================================================= */
+
 .flower-center {
 
     position: absolute;
@@ -604,6 +620,7 @@ body {
 /* =========================================================
    START SCREEN
 ========================================================= */
+
 .ui {
     position: absolute;
     inset: 0;
@@ -717,6 +734,7 @@ button:hover {
 /* =========================================================
    CINEMATIC OVERLAYS
 ========================================================= */
+
 .vignette {
 
     position: absolute;
@@ -780,6 +798,7 @@ button:hover {
 /* =========================================================
    JUMPSCARE
 ========================================================= */
+
 #jumpscare {
 
     position: absolute;
@@ -812,7 +831,9 @@ button:hover {
 
 /* =========================================================
    GHOST
+   SUBTLE — NO ZOOM
 ========================================================= */
+
 .ghost {
 
     position: absolute;
@@ -820,8 +841,7 @@ button:hover {
     left: 50%;
     top: 50%;
 
-    width:
-        min(100vw, 1000px);
+    width: min(100vw, 1000px);
 
     height: auto;
 
@@ -830,105 +850,109 @@ button:hover {
     object-fit: contain;
 
     transform:
-        translate(-50%, -50%)
-        scale(.08)
-        rotate(0deg);
+        translate(-50%, -50%);
 
     transform-origin:
         center center;
 
+    opacity: 0;
+
     filter:
-        contrast(1.3)
-        brightness(.95)
+        contrast(1.2)
+        brightness(.9)
         saturate(.7)
         drop-shadow(
-            0 0 30px
-            rgba(255,255,255,.25)
+            0 0 25px
+            rgba(255,255,255,.18)
         );
 
     will-change:
+        opacity,
         transform,
         filter;
 }
 
+/* =========================================================
+   SUBTLE GHOST APPEARANCE
+   NO SCALE / NO ZOOM
+========================================================= */
+
 #jumpscare.active .ghost {
 
     animation:
-        ghostLunge .55s
-        cubic-bezier(.12,.8,.15,1)
+        ghostSubtle
+        .35s
+        ease-out
         forwards;
 }
 
-/* FAST GHOST ATTACK */
-@keyframes ghostLunge {
+@keyframes ghostSubtle {
 
     0% {
 
-        transform:
-            translate(-50%, -50%)
-            scale(.08)
-            rotate(0deg);
-
-        filter:
-            blur(18px)
-            contrast(1.5)
-            brightness(1.5);
-    }
-
-    12% {
+        opacity: 0;
 
         transform:
-            translate(-49%, -51%)
-            scale(.55)
-            rotate(-2deg);
+            translate(-50%, -50%);
 
         filter:
             blur(5px)
-            contrast(1.8)
-            brightness(1.3);
+            contrast(1.2)
+            brightness(1.1)
+            saturate(.7);
     }
 
-    30% {
+    35% {
+
+        opacity: .85;
 
         transform:
-            translate(-51%, -49%)
-            scale(1.3)
-            rotate(2deg);
+            translate(-50.5%, -49.5%);
 
         filter:
-            blur(2px)
-            contrast(1.7);
+            blur(1.5px)
+            contrast(1.3)
+            brightness(.95)
+            saturate(.7);
     }
 
-    55% {
+    60% {
+
+        opacity: 1;
 
         transform:
-            translate(-48%, -52%)
-            scale(2)
-            rotate(-2deg);
+            translate(-49.5%, -50.5%);
 
         filter:
-            blur(1px)
-            contrast(1.9);
+            blur(.7px)
+            contrast(1.25)
+            brightness(.9)
+            saturate(.7);
     }
 
     100% {
 
+        opacity: 1;
+
         transform:
-            translate(-52%, -48%)
-            scale(2.8)
-            rotate(1deg);
+            translate(-50%, -50%);
 
         filter:
             blur(0)
-            contrast(1.6)
-            brightness(.85);
+            contrast(1.2)
+            brightness(.9)
+            saturate(.7)
+            drop-shadow(
+                0 0 25px
+                rgba(255,255,255,.18)
+            );
     }
 }
 
 /* =========================================================
    CHROMATIC ABERRATION
 ========================================================= */
+
 #jumpscare::before,
 #jumpscare::after {
 
@@ -1021,6 +1045,7 @@ button:hover {
 /* =========================================================
    GLITCH BARS
 ========================================================= */
+
 .glitch {
 
     position: absolute;
@@ -1126,6 +1151,7 @@ button:hover {
 /* =========================================================
    FLASH
 ========================================================= */
+
 .flash {
 
     position: absolute;
@@ -1175,6 +1201,7 @@ button:hover {
 /* =========================================================
    PLAY AGAIN
 ========================================================= */
+
 .replay {
 
     position: absolute;
@@ -1194,13 +1221,13 @@ button:hover {
 .replay.visible {
 
     opacity: 1;
-
     visibility: visible;
 }
 
 /* =========================================================
    MOBILE
 ========================================================= */
+
 @media (max-width: 600px) {
 
     .flower-stage {
@@ -1229,9 +1256,11 @@ button:hover {
 
     .ghost {
 
-        width: 150vw;
+        width: 100vw;
 
-        max-width: none;
+        max-width: 1000px;
+
+        max-height: 100vh;
     }
 
     button {
@@ -1242,6 +1271,7 @@ button:hover {
         font-size: 11px;
     }
 }
+
 </style>
 </head>
 
@@ -1267,6 +1297,7 @@ button:hover {
         <div id="particles"></div>
 
         <!-- FLOWER -->
+
         <div class="flower-stage">
 
             <div class="stem"></div>
@@ -1279,6 +1310,7 @@ button:hover {
                 <div class="flower-glow"></div>
 
                 <!-- Outer petals -->
+
                 <div class="petal p1"></div>
                 <div class="petal p2"></div>
                 <div class="petal p3"></div>
@@ -1289,6 +1321,7 @@ button:hover {
                 <div class="petal p8"></div>
 
                 <!-- Inner petals -->
+
                 <div class="petal p9"></div>
                 <div class="petal p10"></div>
                 <div class="petal p11"></div>
@@ -1297,17 +1330,16 @@ button:hover {
                 <div class="flower-center"></div>
 
             </div>
+
         </div>
 
     </div>
-
 
     <!-- CINEMATIC EFFECTS -->
 
     <div class="vignette"></div>
 
     <div class="grain"></div>
-
 
     <!-- START SCREEN -->
 
@@ -1334,7 +1366,6 @@ button:hover {
 
     </div>
 
-
     <!-- =====================================================
          JUMPSCARE
          NO AUDIO
@@ -1342,7 +1373,13 @@ button:hover {
 
     <div id="jumpscare">
 
-        <!-- ONLY external visual asset -->
+        <!--
+            ONLY EXTERNAL VISUAL ASSET
+
+            Put ghost.png in the same folder
+            as index.html.
+        -->
+
         <img
             src="FLOWER.png"
             class="ghost"
@@ -1350,7 +1387,8 @@ button:hover {
             alt="Ghost"
         >
 
-        <!-- Glitch distortion -->
+        <!-- GLITCH DISTORTION -->
+
         <div class="glitch">
 
             <span></span>
@@ -1362,11 +1400,11 @@ button:hover {
 
         </div>
 
-        <!-- White flash -->
+        <!-- WHITE FLASH -->
+
         <div class="flash"></div>
 
     </div>
-
 
     <!-- PLAY AGAIN -->
 
@@ -1479,11 +1517,13 @@ function startScreenShake() {
             const elapsed =
                 performance.now() - start;
 
-            if (elapsed > 900) {
+            if (elapsed > 700) {
 
                 clearInterval(
                     shakeInterval
                 );
+
+                shakeInterval = null;
 
                 camera.style.transform =
                     "scale(1) translate(0,0)";
@@ -1491,8 +1531,13 @@ function startScreenShake() {
                 return;
             }
 
+            /*
+               Reduced shake intensity
+               to keep the jumpscare subtle.
+            */
+
             const intensity =
-                8 + Math.random() * 25;
+                3 + Math.random() * 8;
 
             const x =
                 (Math.random() - .5)
@@ -1504,14 +1549,14 @@ function startScreenShake() {
 
             const rotation =
                 (Math.random() - .5)
-                * 3;
+                * 1;
 
             camera.style.transform =
-                `scale(1.1)
+                `scale(1)
                  translate(${x}px, ${y}px)
                  rotate(${rotation}deg)`;
 
-        }, 20);
+        }, 25);
 }
 
 
@@ -1530,7 +1575,7 @@ function startExperience() {
     );
 
     /*
-       Make sure replay is hidden.
+       Hide replay.
     */
 
     replay.classList.remove(
@@ -1564,8 +1609,7 @@ function startExperience() {
     );
 
     /*
-       Start the flower after a
-       very short cinematic delay.
+       Start flower.
     */
 
     setTimeout(() => {
@@ -1575,7 +1619,7 @@ function startExperience() {
         );
 
         /*
-           Slow camera push-in.
+           Slow cinematic camera movement.
         */
 
         camera.style.transition =
@@ -1591,20 +1635,24 @@ function startExperience() {
        ======================================================
        TIMELINE
 
-       0.0 sec
-       Flower starts blooming.
+       0–2 sec
+       Flower rapidly but smoothly blooms.
 
-       ~2.0 sec
-       Flower is essentially open.
+       2–6 sec
+       Peaceful flower scene.
 
-       ~2–6 sec
-       Calm beautiful flower scene.
+       6–7 sec
+       Short calm moment.
 
-       6.5 sec
-       Very short final calm moment.
+       7 sec
+       Ghost appears.
 
-       7.0 sec
-       GHOST.
+       Ghost animation
+       0.35 seconds.
+
+       IMPORTANT:
+       Ghost DOES NOT zoom.
+       Ghost stays at a fixed size.
        ======================================================
     */
 
@@ -1623,7 +1671,7 @@ function startExperience() {
 function triggerJumpscare() {
 
     /*
-       Immediately stop the peaceful camera movement.
+       Stop peaceful camera movement.
     */
 
     camera.style.transition =
@@ -1643,15 +1691,14 @@ function triggerJumpscare() {
 
 
     /*
-       Violent camera shake.
+       Subtle screen shake.
     */
 
     startScreenShake();
 
 
     /*
-       Show PLAY AGAIN after the
-       initial attack.
+       Show replay after attack.
     */
 
     setTimeout(() => {
@@ -1660,7 +1707,7 @@ function triggerJumpscare() {
             "visible"
         );
 
-    }, 1600);
+    }, 1400);
 }
 
 
@@ -1695,8 +1742,9 @@ function resetExperience() {
 
     /*
        Reset ghost animation.
-       Forced reflow makes the animation
-       playable again.
+
+       Forced reflow makes the
+       animation playable again.
     */
 
     ghost.style.animation =
@@ -1788,11 +1836,12 @@ const ghostPreload =
     new Image();
 
 ghostPreload.src =
-    "ghost.png";
+    "FLOWER.png";
 
 
 /* =========================================================
    ESC KEY = RESET
+
 ========================================================= */
 
 document.addEventListener(
@@ -1812,22 +1861,3 @@ document.addEventListener(
 
 </body>
 </html>
-```
-
-### Updated timing
-
-* **0–2 sec:** Flower rapidly but smoothly blooms.
-* **2–6 sec:** Beautiful peaceful flower scene.
-* **6–7 sec:** Final short calm moment.
-* **7 sec:** **GHOST ATTACK immediately.**
-* Ghost lunges toward the screen in **0.55 seconds**.
-* Screen shake, flash, RGB distortion, glitch and blur happen simultaneously.
-* **No `jumpscare.mp3` anywhere in the code.**
-
-Your folder now only needs:
-
-```text
-horror-experience/
-├── index.html
-└── ghost.png
-```
